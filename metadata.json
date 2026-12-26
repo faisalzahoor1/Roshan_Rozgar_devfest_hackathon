@@ -1,0 +1,6 @@
+{
+  "name": "Roshan Rozgar",
+  "description": "A bilingual English and Urdu platform connecting households with nearby verified skilled workers, featuring the Roshan Madadgar voice assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

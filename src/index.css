@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-urdu: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-roshan-950: #0A1D3B;
+  --color-roshan-900: #0F2B5B;
+  --color-roshan-800: #163E80;
+  --color-roshan-700: #1D4ED8;
+  --color-roshan-600: #2563EB;
+  --color-roshan-500: #3B82F6;
+  --color-roshan-100: #DBEAFE;
+  --color-roshan-50: #EFF6FF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F4F7FB;
+    color: #0F172A;
+  }
+
+  html[lang="ur"] {
+    font-family: var(--font-urdu);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[lang="ur"] h1,
+  html[lang="ur"] h2,
+  html[lang="ur"] h3,
+  html[lang="ur"] h4 {
+    font-family: var(--font-urdu);
+    line-height: 1.45;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Roshan blue gradient */
+.roshan-hero-gradient {
+  background: linear-gradient(135deg, #0A1D3B 0%, #143A78 52%, #1D4ED8 100%);
+}
+
+.roshan-soft-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+}
+
+/* Compositor-only voice waveform & mic ring animations */
+@keyframes mic-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mic-ripple {
+  animation: mic-ripple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-mic-ripple-delayed {
+  animation: mic-ripple 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
+.animate-voice-bar {
+  transform-origin: center;
+  animation: voice-bar 0.9s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mic-ripple,
+  .animate-mic-ripple-delayed,
+  .animate-voice-bar,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for chat and tables */
+.clean-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
